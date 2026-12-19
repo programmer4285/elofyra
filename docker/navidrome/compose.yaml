@@ -4,8 +4,8 @@ services:
     container_name: navidrome
     restart: unless-stopped
     user: 994:1002 # navidrome:music
-    ports:
-      - "4533:4533"
+    # ports:
+    #   - "4533:4533"
     environment:
       ND_SCANNER_PURGEMISSING: always
     volumes:
