@@ -16,6 +16,7 @@ down:
 	cd /home/eloquent/elofyra/docker/filebrowser && sudo docker compose down
 	cd /home/eloquent/elofyra/docker/immich && sudo docker compose down
 
+# Keep the lid open while this runs
 backup_macos:
 	caffeinate -is ./scripts/backup_macos.sh
 
