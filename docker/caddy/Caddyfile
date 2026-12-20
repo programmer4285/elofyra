@@ -1,15 +1,33 @@
-music.elofyra.com {
-    reverse_proxy navidrome:4533
-    tls internal
-}
+*.elofyra.com {
+    tls {
+        dns porkbun {
+            api_key {env.PORKBUN_API_KEY}
+            api_secret_key {env.PORKBUN_API_SECRET_KEY}
+        }
+    }
 
-media.elofyra.com {
-    reverse_proxy jellyfin:8096
-    tls internal
-}
+    @cloud host cloud.elofyra.com
+    handle @cloud {
+        reverse_proxy filebrowser:80
+    }
 
-docker.elofyra.com {
-    reverse_proxy portainer:9000
-    tls internal
-}
+    @photos host photos.elofyra.com
+    handle @photos {
+        reverse_proxy immich_server:2283
+    }
 
+    @media host media.elofyra.com
+    handle @media {
+        reverse_proxy jellyfin:8096
+    }
+
+    @music host music.elofyra.com
+    handle @music {
+        reverse_proxy navidrome:4533
+    }
+
+
+    handle {
+        abort
+    }
+}

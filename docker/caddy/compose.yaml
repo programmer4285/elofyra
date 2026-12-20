@@ -1,15 +1,18 @@
 services:
   caddy:
-    image: caddy:latest
+    build: .
+    image: caddy-porkbun:local
     container_name: caddy
     restart: unless-stopped
-    user: "992:1004"  # caddy:elofyra
+    user: "992:1004" # caddy:elofyra
+    env_file:
+      - .env
     ports:
       - "80:80"
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /mnt/alexandria/appdata/caddy/data:/data
       - /mnt/alexandria/appdata/caddy/config:/config
     networks:
