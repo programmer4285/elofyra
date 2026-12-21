@@ -1,19 +1,17 @@
-# global
-**/cache/**
-**/transcodes/**
-**/logs/**
-**/tmp/**
-**/.cache/**
+# Only regenerable app data. Every pattern is an absolute path so nothing in
+# cloud/, media/, music/ or photos/ can be excluded by accident.
 
 # immich
-**/immich/ml/**
-**/thumbnails/**
-**/thumbs/**
-**/encoded-video/**
+/mnt/alexandria/appdata/immich/ml
+/mnt/alexandria/photos/thumbs
+/mnt/alexandria/photos/encoded-video
 
 # jellyfin
-**/transcoding-temp/**
+/mnt/alexandria/appdata/jellyfin/cache
+/mnt/alexandria/appdata/jellyfin/config/log
 
-# portainer
-**/portainer/**
+# navidrome
+/mnt/alexandria/appdata/navidrome/cache
 
+# portainer (not running)
+/mnt/alexandria/appdata/portainer
