@@ -1,5 +1,28 @@
 # elofyra
 
+## Server Backups
+
+Run
+
+```zsh
+sudo crontab -e
+```
+
+and add the following lines.
+
+```zsh
+# Backup the server on Sundays at 2:00 AM. Using flock prevents multiple backups from
+# running at the same time. Also discard the output, otherwise cron tries to email it.
+0 2 * * 0  flock -n /run/elofyra-backup.lock /home/eloquent/elofyra/scripts/backup_server.sh >/dev/null 2>&1
+```
+
+Validate the cron was added & the timezone is correct.
+
+```zsh
+sudo crontab -l
+timedatectl
+```
+
 ## Networking
 
 ### Firewall
