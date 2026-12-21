@@ -1,4 +1,4 @@
-.PHONY: up down backup_macos
+.PHONY: up down backup_macos backup_server
 
 up:
 	cd /home/eloquent/elofyra/docker/jellyfin && sudo docker compose up -d
@@ -16,5 +16,9 @@ down:
 	cd /home/eloquent/elofyra/docker/immich && sudo docker compose down
 	# cd /home/eloquent/elofyra/docker/portainer && sudo docker compose down
 
+# Keep the lid open while this runs.
 backup_macos:
 	caffeinate -is ./scripts/backup_macos.sh
+
+backup_server:
+	sudo ./scripts/backup_server.sh

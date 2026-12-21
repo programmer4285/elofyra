@@ -1,5 +1,61 @@
 # elofyra
 
+## Samba
+
+Add the following options to `/etc/samba/smb.conf`.
+
+```
+[Global]
+# Options to better work with MacOs.
+# ref: https://wiki.samba.org/index.php/Configure_Samba_to_Work_Better_with_Mac_OS_X
+vfs objects = fruit streams_xattr
+fruit:metadata = stream
+fruit:model = MacSamba
+fruit:veto_appledouble = no
+fruit:nfs_aces = no
+fruit:wipe_intentionally_left_blank_rfork = yes
+fruit:delete_empty_adfiles = yes
+fruit:posix_rename = yes
+
+# Share for the server
+[alexandria]
+create mask = 0664
+directory mask = 02775
+path = /mnt/alexandria
+read only = No
+valid users = @eloquent
+```
+
+Run the following commands to validate the config and restart Samba.
+
+```zsh
+testparm
+sudo systemctl restart smbd
+```
+
+## Server Backups
+
+Run
+
+```zsh
+sudo crontab -e
+```
+
+and add the following lines.
+
+```zsh
+# Backup the server on Sundays at 2:00 AM. Using flock prevents multiple backups from
+# running at the same time. Also discard the output, otherwise cron tries to email it.
+0 2 * * 0  flock -n /run/elofyra-backup.lock /home/eloquent/elofyra/scripts/backup_server.sh >/dev/null 2>&1
+```
+
+Validate the cron was added & the timezone is correct.
+
+```zsh
+sudo crontab -l
+timedatectl
+```
+
 ## Networking
 
 ### Firewall
@@ -55,4 +111,4 @@ Finally, add the following access policies.
 
 ### DNS
 
-Add an A record for `*.example.com` that routes to `<SERVER_STATIC_IP>`
+Add an A record for `*.elofyra.com` that routes to `<SERVER_STATIC_IP>`
