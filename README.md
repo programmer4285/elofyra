@@ -111,4 +111,4 @@ Finally, add the following access policies.
 
 ### DNS
 
-Add an A record for `*.example.com` that routes to `<SERVER_STATIC_IP>`
+Add an A record for `*.elofyra.com` that routes to `<SERVER_STATIC_IP>`
