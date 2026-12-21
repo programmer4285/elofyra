@@ -12,6 +12,7 @@ exec > >(tee "/var/log/elofyra-backup.log") 2>&1
 REPO_DIR="/home/eloquent/elofyra"
 MOUNT="/mnt/alexandria"
 SERVICES=(jellyfin navidrome filebrowser immich)
+SOURCES=(appdata media music photos cloud)
 
 ERRORS=()
 
@@ -38,12 +39,15 @@ if [[ ${EUID} -ne 0 ]]; then
   exit 1
 fi
 
-# Make sure the folder is mounted properly, otherwise restic will create
-# empty snapshots.
-if ! mountpoint -q "${MOUNT}"; then
-  log "ERROR: ${MOUNT} is not mounted. Aborting."
-  exit 1
-fi
+# Make sure every source folder exists and has something in it. Backing up an
+# empty folder creates an empty snapshot. This is likely not intentional and
+# we don't want empty snapshots to replace valid ones.
+for src in "${SOURCES[@]}"; do
+  if [[ -z "$(find "${MOUNT}/${src}" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]; then
+    log "ERROR: ${MOUNT}/${src} is missing or empty. Aborting."
+    exit 1
+  fi
+done
 
 # Load env vars required for restic; see .env.example for more info.
 if [[ ! -f "${REPO_DIR}/.env" ]]; then
@@ -86,8 +90,6 @@ for svc in "${SERVICES[@]}"; do
     ERRORS+=("down: ${svc}")
   fi
 done
-
-SOURCES=(appdata media music photos cloud)
 
 for src in "${SOURCES[@]}"; do
   log "==> Backing up ${MOUNT}/${src}"
